@@ -1,0 +1,43 @@
+<!--
+    OAUTH PROTECTED RESOURCE METADATA POLICY
+    This policy implements the OAuth 2.0 Protected Resource Metadata endpoint (.well-known/oauth-protected-resource).
+    Per RFC 8414 section 5, this describes the protected resource's OAuth configuration.
+-->
+<policies>
+    <inbound>
+        <!-- Return the OAuth protected resource metadata in JSON format -->
+        <return-response>
+            <set-status code="200" reason="OK" />
+            <set-header name="Content-Type" exists-action="override">
+                <value>application/json; charset=utf-8</value>
+            </set-header>
+            <set-header name="Access-Control-Allow-Origin" exists-action="override">
+                <value>*</value>
+            </set-header>
+            <set-header name="Access-Control-Allow-Methods" exists-action="override">
+                <value>GET, OPTIONS</value>
+            </set-header>
+            <set-header name="Access-Control-Allow-Headers" exists-action="override">
+                <value>Content-Type, Authorization, mcp-protocol-version</value>
+            </set-header>                
+            <set-body>
+                {
+                    "resource": "{{APIMGatewayURL}}/mcp/sse",
+                    "authorization_servers": [
+                        "{{APIMGatewayURL}}"
+                    ]
+                }
+            </set-body>
+        </return-response>
+        <base />
+    </inbound>
+    <backend>
+        <base />
+    </backend>
+    <outbound>
+        <base />
+    </outbound>
+    <on-error>
+        <base />
+    </on-error>
+</policies>

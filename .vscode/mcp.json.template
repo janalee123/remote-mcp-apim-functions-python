@@ -1,0 +1,9 @@
+{
+	"servers": {
+		"azure-mcp-remote": {
+			"url": "https://<your-apim-name>.azure-api.net/mcp/sse",
+			"type": "sse"
+		}
+	},
+	"inputs": []
+}
